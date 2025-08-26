@@ -102,6 +102,11 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+@app.on_event("startup")
+async def startup_db_client():
+    await database.connect()
+    await database.init_default_data()
+
 @app.on_event("shutdown")
 async def shutdown_db_client():
-    client.close()
+    await database.close()
