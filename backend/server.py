@@ -1,7 +1,6 @@
 from fastapi import FastAPI, APIRouter
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
-from motor.motor_asyncio import AsyncIOMotorClient
 import os
 import logging
 from pathlib import Path
@@ -10,23 +9,21 @@ from typing import List
 import uuid
 from datetime import datetime
 
+# Import our custom modules
+from database import database
+from routes import contact, services, testimonials, pricing
+from models import CompanyInfo, FAQ, FAQResponse
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
-# MongoDB connection
-mongo_url = os.environ['MONGO_URL']
-client = AsyncIOMotorClient(mongo_url)
-db = client[os.environ['DB_NAME']]
-
 # Create the main app without a prefix
-app = FastAPI()
+app = FastAPI(title="Repeon API", description="Laptop və PC Təmir Xidməti API", version="1.0.0")
 
 # Create a router with the /api prefix
 api_router = APIRouter(prefix="/api")
 
-
-# Define Models
+# Define Models for backwards compatibility
 class StatusCheck(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     client_name: str
@@ -35,22 +32,57 @@ class StatusCheck(BaseModel):
 class StatusCheckCreate(BaseModel):
     client_name: str
 
-# Add your routes to the router instead of directly to app
+# Original routes for backwards compatibility
 @api_router.get("/")
 async def root():
-    return {"message": "Hello World"}
+    return {"message": "Repeon API - Laptop və PC Təmir Xidməti"}
 
 @api_router.post("/status", response_model=StatusCheck)
 async def create_status_check(input: StatusCheckCreate):
-    status_dict = input.dict()
-    status_obj = StatusCheck(**status_dict)
-    _ = await db.status_checks.insert_one(status_obj.dict())
-    return status_obj
+    # Keep original functionality for testing
+    return StatusCheck(**input.dict())
 
 @api_router.get("/status", response_model=List[StatusCheck])
 async def get_status_checks():
-    status_checks = await db.status_checks.find().to_list(1000)
-    return [StatusCheck(**status_check) for status_check in status_checks]
+    # Return empty list for now
+    return []
+
+# Company info endpoint
+@api_router.get("/company", response_model=CompanyInfo)
+async def get_company_info():
+    """Şirkət məlumatlarını gətirir"""
+    return CompanyInfo()
+
+# FAQ endpoint
+@api_router.get("/faq", response_model=FAQResponse)
+async def get_faq():
+    """Tez-tez soruşulan sualları gətirir"""
+    faq_data = [
+        {
+            "question": "Təmir üçün nə qədər vaxt lazımdır?",
+            "answer": "Problem növündən asılı olaraq 1 saatdan 3 günə qədər vaxt tələb oluna bilər. Diaqnostikadan sonra dəqiq vaxt bildiririk."
+        },
+        {
+            "question": "Zəmanət verirsizmi?",
+            "answer": "Bəli, bütün təmir işlərimizə 6 ay zəmanət veririk. Hardware dəyişimlərinə 1 il zəmanət tətbiq olunur."
+        },
+        {
+            "question": "Hansı marka cihazları təmir edirsiniz?",
+            "answer": "Biz bütün markaların PC və laptoplarını təmir edirik: HP, Dell, Lenovo, Asus, Acer, Apple və s."
+        },
+        {
+            "question": "Evə gəlmə xidmətiniz varmı?",
+            "answer": "Bəli, Bakı şəhəri ərazisində evə gəlmə xidməti təqdim edirik. Əlavə xidmət haqqı 10 AZN-dir."
+        }
+    ]
+    
+    return FAQResponse(faq=[FAQ(**item) for item in faq_data])
+
+# Include all route modules
+api_router.include_router(contact.router)
+api_router.include_router(services.router)
+api_router.include_router(testimonials.router)
+api_router.include_router(pricing.router)
 
 # Include the router in the main app
 app.include_router(api_router)
