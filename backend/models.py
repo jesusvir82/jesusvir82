@@ -93,7 +93,7 @@ class PricingResponse(BaseModel):
 # Company Info Model (Static)
 class CompanyInfo(BaseModel):
     name: str = "repeon"
-    phone: str = "+994 12 345 67 89"
+    phone: str = "+994705225000"
     email: str = "info@repeon.az"
     address: str = "Nizami küçəsi 123, Bakı, Azərbaycan"
     working_hours: str = "Bazar ertəsi - Şənbə: 09:00 - 19:00"
