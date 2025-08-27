@@ -4,7 +4,7 @@ export const mockData = {
   // Company Info
   company: {
     name: "repeon",
-    phone: "+994 12 345 67 89",
+    phone: "+994705225000",
     email: "info@repeon.az",
     address: "Nizami küçəsi 123, Bakı, Azərbaycan",
     workingHours: "Bazar ertəsi - Şənbə: 09:00 - 19:00"
