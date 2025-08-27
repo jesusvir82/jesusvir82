@@ -43,8 +43,8 @@ export const mockData = {
     {
       category: "Diaqnostika",
       services: [
-        { name: "Ümumi diaqnostika", price: "10 AZN", duration: "30 dəq" },
-        { name: "Hardware test", price: "15 AZN", duration: "1 saat" },
+        { name: "Ümumi diaqnostika", price: "10 AZN", duration: "4 saat" },
+        { name: "Hardware test", price: "15 AZN", duration: "2 saat" },
         { name: "Performans analizi", price: "20 AZN", duration: "1 saat" }
       ]
     },
