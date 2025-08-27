@@ -22,6 +22,10 @@ export const Hero = () => {
               <Button 
                 size="lg" 
                 className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 text-lg transition-all duration-300 hover:scale-105"
+                onClick={() => {
+                  const contactSection = document.getElementById('elaqe');
+                  contactSection?.scrollIntoView({ behavior: 'smooth' });
+                }}
               >
                 İndi Randevu Al
               </Button>
@@ -29,6 +33,10 @@ export const Hero = () => {
                 variant="outline" 
                 size="lg" 
                 className="border-blue-600 text-blue-600 hover:bg-blue-50 px-8 py-4 text-lg transition-all duration-300"
+                onClick={() => {
+                  const contactSection = document.getElementById('elaqe');
+                  contactSection?.scrollIntoView({ behavior: 'smooth' });
+                }}
               >
                 Bizimlə Əlaqə
               </Button>
