@@ -31,9 +31,15 @@ export const Header = () => {
           <div className="hidden lg:flex items-center space-x-4">
             <div className="flex items-center space-x-2 text-sm text-gray-600">
               <Phone className="h-4 w-4" />
-              <span>+994 12 345 67 89</span>
+              <span>+994705225000</span>
             </div>
-            <Button className="bg-blue-600 hover:bg-blue-700 text-white">
+            <Button 
+              className="bg-blue-600 hover:bg-blue-700 text-white"
+              onClick={() => {
+                const contactSection = document.getElementById('elaqe');
+                contactSection?.scrollIntoView({ behavior: 'smooth' });
+              }}
+            >
               Randevu Al
             </Button>
           </div>
